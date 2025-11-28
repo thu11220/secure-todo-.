@@ -75,8 +75,8 @@ def login():
 
         conn = get_db()
         cur = conn.cursor()
-        query = f"SELECT * FROM users WHERE email = '{email}'"
-        cur.execute(query)
+        query = "SELECT * FROM users WHERE email = ?"
+        cur.execute(query, (email,))
         user = cur.fetchone()
         conn.close()
 
